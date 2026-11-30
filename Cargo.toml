@@ -1,0 +1,12 @@
+[package]
+name = "mod-sunrisexr"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .sunrise/sdk/ by any `cargo sunrise-mod` command. Any other
+# registry dependency is pinned in Cargo.lock by `cargo sunrise-mod build`.
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }
+openxr = { version = "0.20", default-features = false, features = ["loaded"] }
+glam = "0.30"
+log = "0.4"

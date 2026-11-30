@@ -1,0 +1,31 @@
+id = "sunrisexr"
+name = "SunriseXR"
+version = "0.1.0"
+description = "OpenXR Support for Sunrise launcher"
+authors = ["Juan Mora <hello@jpaulmora.com>"]
+# A native mod: Rust in src/, compiled by `cargo sunrise-mod build` against the game build [native] pins, beside data/ and assets/.
+side = "client"
+
+[native]
+game = "26.3"
+sunrise = "0f4ef438ca6906a1af43e036b493d0ddc7a50a04"
+
+[[native.mixin]]
+id = "vulkan-device"
+target = "sunrise_mod_render::render::vulkan_device"
+kind = "HEAD"
+helper = "src/mixins/vulkan_device.rs"
+bindings = [{ name = "device", ty = "&mut VulkanDevice", value = "device" }]
+
+[[native.mixin]]
+id = "world-views"
+target = "sunrise_mod_render::render::world_views"
+kind = "HEAD"
+helper = "src/mixins/world_views.rs"
+bindings = [{ name = "views", ty = "&mut WorldViews<'_>", value = "views" }]
+
+[[native.mixin]]
+id = "frame-submitted"
+target = "sunrise_mod_render::render::frame_submitted"
+kind = "HEAD"
+helper = "src/mixins/frame_submitted.rs"
