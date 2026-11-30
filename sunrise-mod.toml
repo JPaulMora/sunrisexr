@@ -8,7 +8,7 @@ side = "client"
 
 [native]
 game = "26.3"
-sunrise = "0f4ef438ca6906a1af43e036b493d0ddc7a50a04"
+sunrise = "40c413ca084b9055ba1c426e800f13d5835b82b0"
 
 [[native.mixin]]
 id = "vulkan-device"
